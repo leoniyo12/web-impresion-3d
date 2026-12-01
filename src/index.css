@@ -1,0 +1,258 @@
+:root {
+  --bg-principal: #eef1f5;
+  --bg-secundario: #f7f9fb;
+  --bg-tarjeta: #ffffff;
+  --acento: #2f6f9f;
+  --acento-hover: #24597f;
+  --texto-principal: #1f2933;
+  --texto-secundario: #5a6b7b;
+  --borde: #e3e8ee;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  line-height: 1.6;
+}
+
+/* Estructura principal para empujar el footer abajo */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contenido-principal {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--bg-secundario);
+  border-bottom: 1px solid var(--borde);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--acento);
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--texto-secundario);
+  font-weight: 500;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--bg-principal);
+  background-color: var(--acento);
+}
+
+/* Títulos y botones reutilizables */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--texto-principal);
+}
+
+.subtitulo {
+  color: var(--texto-secundario);
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--acento);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.65rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: var(--acento-hover);
+  color: #ffffff;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--acento);
+  border: 1px solid var(--acento);
+}
+
+.btn-secundario:hover {
+  background-color: rgba(47, 111, 159, 0.12);
+  color: var(--acento);
+}
+
+/* Grid y Tarjetas reutilizables */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(15, 32, 48, 0.06), 0 1px 2px rgba(15, 32, 48, 0.04);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  border-color: var(--acento);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 32, 48, 0.1);
+}
+
+/* Formularios */
+input, select, textarea {
+  width: 100%;
+  padding: 0.65rem;
+  background-color: var(--bg-secundario);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto-principal);
+  font-size: 1rem;
+  margin-top: 0.3rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--acento);
+}
+
+/* Hero de inicio con imagen central */
+.hero-inicio {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2.5rem 2rem;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(145deg, #eef3f8 0%, #dfeaf3 100%);
+}
+
+.hero-inicio-texto {
+  text-align: left;
+}
+
+.hero-acciones {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-inicio-imagen img {
+  width: 100%;
+  height: clamp(260px, 40vh, 420px);
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(15, 32, 48, 0.18);
+  display: block;
+}
+
+@media (max-width: 820px) {
+  .hero-inicio {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .hero-inicio-texto {
+    text-align: center;
+  }
+
+  .hero-acciones {
+    justify-content: center;
+  }
+}
+
+/* Imágenes de filamentos y resinas (se muestran completas, sin recorte) */
+.banner-filamentos {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 260px;
+  margin: 0 auto 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(15, 32, 48, 0.12);
+}
+
+.material-imagen,
+.visualizador-material {
+  display: block;
+  align-self: center;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 320px;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .banner-filamentos {
+    max-height: 160px;
+  }
+
+  .material-imagen,
+  .visualizador-material {
+    max-height: 220px;
+  }
+}
+
+/* Footer */
+.footer {
+  background-color: var(--bg-secundario);
+  border-top: 1px solid var(--borde);
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
